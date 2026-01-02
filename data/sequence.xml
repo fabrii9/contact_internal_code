@@ -4,7 +4,7 @@
             <field name="name">Partner Internal Code</field>
             <field name="code">res.partner.internal.code</field>
             <field name="prefix"></field>
-            <field name="padding">0</field>
+            <field name="padding">4</field>
             <field name="number_increment">1</field>
             <field name="implementation">standard</field>
         </record>

@@ -22,7 +22,11 @@ class ResPartner(models.Model):
         if not vals.get('internal_code'):
             seq = self.env.ref('contact_internal_code.seq_res_partner_internal_code', raise_if_not_found=False)
             if seq:
-                vals['internal_code'] = seq.next_by_id()
+                # El padding ya lo maneja ir.sequence, pero forzamos a 4 dígitos por si acaso
+                code = seq.next_by_id()
+                if code and len(code) < 4:
+                    code = str(code).zfill(4)
+                vals['internal_code'] = code
             else:
                 _logger.warning("No se encontró la secuencia para internal_code.")
         return super().create(vals)
